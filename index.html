@@ -1,20 +1,372 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saderigo</title>
-  <style>
-    body { font-family: sans-serif; background: #0d0d1a; color: #eee; text-align: center; padding: 60px 20px; }
-    a { color: #00e5ff; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Symmetry — Reflex &amp; Duel | Saderigo</title>
+<meta name="description" content="Control two mirrored balls with one finger, duel your friends and finish #1 in the weekly tournament. Free on Google Play.">
+<meta name="theme-color" content="#05060A">
+<link rel="icon" type="image/png" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sdksrbyk.github.io/">
+<meta property="og:title" content="Neon Symmetry — Reflex & Duel">
+<meta property="og:description" content="One finger. Two balls. Pure reflex. Duel your friends and top the weekly tournament.">
+<meta property="og:image" content="https://sdksrbyk.github.io/img/og-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Neon Symmetry: Reflex & Duel","alternateName":"Neon Simetri","operatingSystem":"ANDROID","applicationCategory":"GameApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Saderigo"},"url":"https://play.google.com/store/apps/details?id=com.neon.simetri"}
+</script>
+<style>
+  :root{
+    --bg:#05060A; --bg2:#0B0A1A; --text:#E8F0FF; --muted:#9AA3C7;
+    --cyan:#00F0FF; --pink:#FF2EC4; --violet:#B14EFF; --gold:#FFD34E;
+    --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.10);
+    --title:'Barlow Semi Condensed','Bahnschrift','Segoe UI',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
+  a{color:var(--cyan)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Üst çubuk */
+  header{position:sticky;top:0;z-index:10;background:rgba(5,6,10,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;gap:12px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font:800 20px var(--title);letter-spacing:.5px}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  header nav{margin-left:auto;display:flex;align-items:center;gap:18px}
+  header nav a{color:var(--muted);text-decoration:none;font-size:15px}
+  header nav a:hover{color:var(--text)}
+  .lang{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:999px;padding:5px 12px;font:600 13px system-ui;cursor:pointer}
+  .lang:hover{border-color:var(--cyan)}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:72px 0 96px}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(600px 420px at 18% 30%,rgba(0,240,255,.16),transparent 70%),
+               radial-gradient(620px 480px at 82% 55%,rgba(255,46,196,.16),transparent 70%)}
+  .floor{position:absolute;left:-60%;right:-60%;bottom:0;height:520px;pointer-events:none;
+    background-image:linear-gradient(rgba(255,46,196,.7) 2px,transparent 2px),linear-gradient(90deg,rgba(177,78,255,.55) 2px,transparent 2px);
+    background-size:80px 56px;transform:perspective(420px) rotateX(72deg);transform-origin:bottom;
+    -webkit-mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.5) 40%,transparent 80%);mask-image:linear-gradient(to top,#000 0%,rgba(0,0,0,.5) 40%,transparent 80%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;font:600 13px system-ui;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,240,255,.35);border-radius:999px;padding:4px 12px}
+  h1{margin:18px 0 10px;font:800 clamp(52px,8vw,96px)/.95 var(--title);letter-spacing:1px;text-transform:uppercase;color:#F4FBFF;
+    text-shadow:0 0 6px rgba(0,240,255,.9),0 0 22px rgba(0,240,255,.6),0 0 48px rgba(0,180,255,.45)}
+  h1 .b{display:block;color:#FFE9FA;text-shadow:0 0 6px rgba(255,46,196,.9),0 0 22px rgba(255,46,196,.6),0 0 48px rgba(255,46,196,.4)}
+  .tag{font:600 clamp(22px,2.6vw,30px)/1.2 var(--title);margin:0 0 12px}
+  .sub{color:var(--muted);font-size:18px;max-width:540px;margin:0 0 28px}
+  .cta{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:#06121A;font:800 20px var(--title);letter-spacing:.5px;
+    padding:14px 26px;border-radius:14px;background:linear-gradient(90deg,var(--cyan),#7CFFCB);box-shadow:0 0 24px rgba(0,240,255,.45),0 8px 30px rgba(0,0,0,.4);transition:transform .15s,box-shadow .15s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(0,240,255,.7),0 10px 30px rgba(0,0,0,.4)}
+  .cta svg{width:22px;height:22px}
+  .meta{color:var(--muted);font-size:14px;margin-top:14px}
+
+  /* Telefon + canlı demo */
+  .phone{justify-self:center;position:relative;width:min(300px,78vw);aspect-ratio:9/18;border-radius:38px;padding:3px;
+    background:linear-gradient(160deg,var(--cyan),var(--violet) 55%,var(--pink));box-shadow:0 0 40px rgba(177,78,255,.45),0 0 90px rgba(255,46,196,.25)}
+  .phone canvas{width:100%;height:100%;display:block;border-radius:35px;background:#05060A}
+
+  /* Kış şeridi */
+  .event{margin:-40px auto 0;position:relative;z-index:2}
+  .event p{margin:0;padding:14px 20px;border-radius:16px;text-align:center;font-size:16px;
+    background:linear-gradient(90deg,rgba(154,223,255,.14),rgba(34,211,140,.14));border:1px solid rgba(154,223,255,.35);color:#DFF6FF}
+  .event b{color:#9ADFFF}
+
+  section{padding:88px 0 0}
+  h2{font:800 clamp(30px,4vw,44px)/1.1 var(--title);text-transform:uppercase;letter-spacing:1px;margin:0 0 28px;text-align:center}
+  h2 span{color:var(--cyan);text-shadow:0 0 18px rgba(0,240,255,.55)}
+
+  /* Nasıl oynanır */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;gap:16px;align-items:flex-start}
+  .step i{flex:none;font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:800 22px var(--title);
+    color:var(--cyan);border:1px solid rgba(0,240,255,.4);box-shadow:inset 0 0 14px rgba(0,240,255,.2)}
+  .step:nth-child(2) i{color:var(--pink);border-color:rgba(255,46,196,.45);box-shadow:inset 0 0 14px rgba(255,46,196,.2)}
+  .step:nth-child(3) i{color:var(--gold);border-color:rgba(255,211,78,.45);box-shadow:inset 0 0 14px rgba(255,211,78,.2)}
+  .step b{display:block;font:600 21px/1.2 var(--title);margin-bottom:4px}
+  .step span{color:var(--muted);font-size:15px}
+
+  /* Özellikler */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;overflow:hidden;transition:border-color .2s,transform .2s}
+  .card:hover{transform:translateY(-3px);border-color:var(--c,var(--cyan))}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c,var(--cyan));box-shadow:0 0 16px var(--c,var(--cyan))}
+  .card .ic{font-size:30px;line-height:1}
+  .card h3{font:800 24px/1.15 var(--title);margin:12px 0 6px;color:var(--c,var(--cyan));text-transform:uppercase;letter-spacing:.5px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+  .chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:#C9D2F2;background:rgba(255,255,255,.03)}
+
+  /* Ekran görüntüleri */
+  .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;margin:0 -20px;scrollbar-width:thin;scrollbar-color:#3a3360 transparent}
+  .shots img{flex:none;width:216px;aspect-ratio:9/16;border-radius:16px;scroll-snap-align:center;border:1px solid var(--line);background:#0B0A1A}
+
+  /* Fragman */
+  .video{position:relative;max-width:820px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000 center/cover no-repeat;cursor:pointer}
+  .video::after{content:"";position:absolute;inset:0;background:rgba(5,6,10,.35)}
+  .video button{position:absolute;inset:0;margin:auto;z-index:1;width:84px;height:84px;border-radius:50%;border:2px solid var(--cyan);background:rgba(5,6,10,.6);cursor:pointer;box-shadow:0 0 30px rgba(0,240,255,.5)}
+  .video button::before{content:"";position:absolute;left:33px;top:26px;border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent var(--cyan)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+
+  /* Son çağrı + alt bilgi */
+  .final{text-align:center;padding:96px 0 80px}
+  .final h2{margin-bottom:22px}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+  footer a{color:var(--muted)} footer a:hover{color:var(--text)}
+  footer .r{margin-left:auto}
+
+  @media (max-width:900px){
+    .phone{width:min(250px,66vw)}
+    .hero{padding:44px 0 80px}
+    .hero .wrap{grid-template-columns:1fr;gap:40px;text-align:center}
+    .sub{margin-left:auto;margin-right:auto}
+    .steps,.grid{grid-template-columns:1fr}
+    header nav a{display:none}
+    .event{margin-top:-32px}
+  }
+  @media (min-width:600px) and (max-width:900px){ .grid{grid-template-columns:1fr 1fr} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .card,.cta{transition:none} }
+</style>
 </head>
 <body>
-  <h1>Saderigo</h1>
-  <h2>Neon Simetri</h2>
-  <p>Ekranı ikiye bölen çizgide topları dengede tut, deliklerden geçir.</p>
-  <p><a href="https://play.google.com/store/apps/details?id=com.neon.simetri">Google Play'de indir</a></p>
-  <p><a href="https://sites.google.com/view/neon-simetri-gizlilik">Gizlilik Politikası</a></p>
-  <p>İletişim: <a href="mailto:sdksrbyk@gmail.com">sdksrbyk@gmail.com</a></p>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="34" height="34"><span data-t="name">Neon Symmetry</span></a>
+    <nav>
+      <a href="#features" data-t="navFeatures">Features</a>
+      <a href="#screens" data-t="navShots">Screenshots</a>
+      <button class="lang" id="lang" type="button" aria-label="Language">TR</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="floor"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" data-t="eyebrow">Free on Android</span>
+        <h1><span data-t="h1a">Neon</span><span class="b" data-t="h1b">Symmetry</span></h1>
+        <p class="tag" data-t="tag">One finger. Two balls. Pure reflex.</p>
+        <p class="sub" data-t="sub">Control two mirrored balls with one touch, duel your friends and finish #1 in the weekly tournament.</p>
+        <a class="cta play" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
+          <span data-t="cta">Get it on Google Play</span>
+        </a>
+        <div class="meta" data-t="meta">Free · Android · Ads only when you choose</div>
+      </div>
+      <div class="phone"><canvas id="demo" aria-label="Gameplay demo" role="img"></canvas></div>
+    </div>
+  </section>
+
+  <div class="wrap event" id="event" hidden><p data-t="event">❄️ <b>Winter event</b> until Jan 15 — play on 5 different days to earn the Winter Tale theme and Snowflake trail. Day 10: Polar Night trail.</p></div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 data-t="howTitle">How to <span>play</span></h2>
+      <div class="steps">
+        <div class="step"><i>↑</i><div><b data-t="s1">Drag up</b><span data-t="s1t">The balls move apart.</span></div></div>
+        <div class="step"><i>↓</i><div><b data-t="s2">Drag down</b><span data-t="s2t">The balls come together.</span></div></div>
+        <div class="step"><i>≡</i><div><b data-t="s3">Hit the gaps</b><span data-t="s3t">Slip through the gaps in the falling neon gates and keep the rhythm!</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 data-t="featTitle">What's <span>inside</span></h2>
+      <div class="grid">
+        <div class="card" style="--c:#FF2EC4"><div class="ic">⚔️</div><h3 data-t="f1">Live Duel</h3><p data-t="f1t"></p></div>
+        <div class="card" style="--c:#FFD34E"><div class="ic">🏆</div><h3 data-t="f2">Weekly Tournament</h3><p data-t="f2t"></p></div>
+        <div class="card" style="--c:#00F0FF"><div class="ic">📅</div><h3 data-t="f3">Daily Challenge</h3><p data-t="f3t"></p></div>
+        <div class="card" style="--c:#B14EFF"><div class="ic">🌌</div><h3 data-t="f4">Zones</h3><p data-t="f4t"></p></div>
+        <div class="card" style="--c:#39FF88"><div class="ic">🎨</div><h3 data-t="f5">22 Themes · 11 Trails</h3><p data-t="f5t"></p></div>
+        <div class="card" style="--c:#FFB020"><div class="ic">✨</div><h3>Neon Premium</h3><p data-t="f6t"></p></div>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2 data-t="shotsTitle">Screen<span>shots</span></h2>
+      <div class="shots" id="shots"></div>
+    </div>
+  </section>
+
+  <section id="trailer">
+    <div class="wrap">
+      <h2 data-t="videoTitle">Watch the <span>trailer</span></h2>
+      <div class="video" id="video" style="background-image:url('https://i.ytimg.com/vi/bfcBKntDckk/hqdefault.jpg')"><button type="button" aria-label="Play video"></button></div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <h2 data-t="finalTitle">How far can <span>you go?</span></h2>
+      <a class="cta play" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
+        <span data-t="cta">Get it on Google Play</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="privacy.html" data-t="privacy">Privacy Policy</a>
+    <a href="mailto:sdksrbyk@gmail.com" data-t="contact">Contact</a>
+    <span class="r">© 2026 Saderigo</span>
+  </div>
+</footer>
+
+<script>
+const PLAY = 'https://play.google.com/store/apps/details?id=com.neon.simetri&utm_source=website&utm_campaign=site';
+const T = {
+  en: {
+    title:'Neon Symmetry — Reflex & Duel | Saderigo', name:'Neon Symmetry', navFeatures:'Features', navShots:'Screenshots',
+    eyebrow:'Free on Android', h1a:'Neon', h1b:'Symmetry', tag:'One finger. Two balls. Pure reflex.',
+    sub:'Control two mirrored balls with one touch, duel your friends and finish #1 in the weekly tournament.',
+    cta:'Get it on Google Play', meta:'Free · Android · Ads only when you choose',
+    event:'❄️ <b>Winter event</b> until Jan 15 — play on 5 different days to earn the Winter Tale theme and Snowflake trail. Day 10: Polar Night trail.',
+    howTitle:'How to <span>play</span>', s1:'Drag up', s1t:'The balls move apart.', s2:'Drag down', s2t:'The balls come together.',
+    s3:'Hit the gaps', s3t:'Slip through the gaps in the falling neon gates and keep the rhythm!',
+    featTitle:'What’s <span>inside</span>',
+    f1:'Live Duel', f1t:'Race a friend or a random player on the same course at the same time and watch their ghost live. No one online? Beat a real player’s replay or Neon Bot.',
+    f2:'Weekly Tournament', f2t:'One course for the whole week. Keep improving and climb the weekly leaderboard.',
+    f3:'Daily Challenge', f3t:'A fresh course every day, the same for everyone. Race the ghost of your best run and keep your streak.',
+    f4:'Zones', f4t:'The background changes every 50 gates. Which zone can you reach?',
+    f5:'22 Themes · 11 Trails', f5t:'Unlock them by playing, or try any of them for 24 hours with an optional ad.',
+    f6t:'A one-time purchase: ad-free rewards, every theme, a pinned background color and a golden app icon.',
+    chips:['4 modes: Easy · Hard · God Mode · Reverse Mirror','18 achievements','Cloud save with Play Games','13 languages','Plays offline (duels need internet)'],
+    shotsTitle:'Screen<span>shots</span>', videoTitle:'Watch the <span>trailer</span>', finalTitle:'How far can <span>you go?</span>',
+    privacy:'Privacy Policy', contact:'Contact', other:'TR', shotLang:'en'
+  },
+  tr: {
+    title:'Neon Simetri — Refleks & Düello | Saderigo', name:'Neon Simetri', navFeatures:'Özellikler', navShots:'Görseller',
+    eyebrow:'Android’de ücretsiz', h1a:'Neon', h1b:'Simetri', tag:'Tek parmak. İki top. Saf refleks.',
+    sub:'Tek dokunuşla iki topu ayna gibi yönet, arkadaşınla düello at ve haftalık turnuvada zirveye çık.',
+    cta:'Google Play’den indir', meta:'Ücretsiz · Android · Reklam yalnızca sen istersen',
+    event:'❄️ <b>Kış etkinliği</b> 15 Ocak’a kadar — 5 farklı günde oyna, Kış Masalı temasını ve Kar Tanesi izini kazan. 10. günde Kutup Gecesi izi.',
+    howTitle:'Nasıl <span>oynanır</span>', s1:'Yukarı çek', s1t:'Toplar birbirinden uzaklaşır.', s2:'Aşağı çek', s2t:'Toplar birbirine yaklaşır.',
+    s3:'Boşluğu yakala', s3t:'Yukarıdan düşen neon kapıların boşluklarından geç, ritmi koru!',
+    featTitle:'Neler <span>var?</span>',
+    f1:'Canlı düello', f1t:'Arkadaşınla ya da rastgele bir oyuncuyla aynı parkurda aynı anda yarış, rakibinin hayaletini canlı izle. Kimse yoksa gerçek bir oyuncunun kaydını ya da Neon Bot’u yen.',
+    f2:'Haftalık turnuva', f2t:'Bütün hafta tek parkur. Kendini geliştir, haftalık sıralamada yüksel.',
+    f3:'Günlük meydan okuma', f3t:'Her gün herkes için aynı yeni parkur. En iyi turunun hayaletiyle yarış, serini koru.',
+    f4:'Bölgeler', f4t:'Her 50 kapıda arka plan değişir. Kaçıncı bölgeye varabilirsin?',
+    f5:'22 tema · 11 iz', f5t:'Oynayarak aç ya da istediğini isteğe bağlı reklamla 24 saat dene.',
+    f6t:'Tek seferlik satın alma: reklamsız ödüller, tüm temalar, sabit zemin rengi ve altın uygulama simgesi.',
+    chips:['4 mod: Kolay · Zor · İnsanüstü · Ters Ayna','18 başarım','Play Games bulut kaydı','13 dil','İnternetsiz oynanır (düello hariç)'],
+    shotsTitle:'Ekran <span>görüntüleri</span>', videoTitle:'Fragmanı <span>izle</span>', finalTitle:'Ne kadar ileri <span>gidebilirsin?</span>',
+    privacy:'Gizlilik Politikası', contact:'İletişim', other:'EN', shotLang:'tr'
+  }
+};
+const SHOTS = ['01_play','02_duel','03_weekly','04_winter','05_zones','06_ghost','07_themes','08_premium'];
+let lang = (new URLSearchParams(location.search).get('lang') || '').slice(0,2);
+if (!T[lang]) { try { lang = localStorage.getItem('ns_lang') || ''; } catch (e) {} }
+if (!T[lang]) lang = /^tr\b/i.test(navigator.language || '') ? 'tr' : 'en';
+
+function apply(){
+  const s = T[lang];
+  document.documentElement.lang = lang; document.title = s.title;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = s[el.dataset.t]; if (v != null) el.innerHTML = v; });
+  document.getElementById('lang').textContent = s.other;
+  document.getElementById('chips').innerHTML = s.chips.map(c => '<span>' + c + '</span>').join('');
+  document.getElementById('shots').innerHTML = SHOTS.map((k, i) =>
+    `<img src="img/${s.shotLang}-${k}.webp" width="540" height="960" loading="${i < 4 ? 'eager' : 'lazy'}" alt="${s.name} ${i + 1}">`).join('');
+  const hl = lang === 'tr' ? '&hl=tr' : '&hl=en';
+  document.querySelectorAll('a.play').forEach(a => a.href = PLAY + hl);
+}
+document.getElementById('lang').onclick = () => {
+  lang = lang === 'tr' ? 'en' : 'tr'; try { localStorage.setItem('ns_lang', lang); } catch (e) {} apply();
+};
+apply();
+
+// Kış etkinliği şeridi: oyundaki gibi 15 Ocak 2027 (UTC-7) bitince kendiliğinden gizlenir.
+if (Date.now() < Date.parse('2027-01-16T07:00:00Z')) document.getElementById('event').hidden = false;
+
+// Fragman: tıklanınca yüklenir (sayfa açılışında YouTube çerezi/ağırlığı yok).
+document.getElementById('video').onclick = function(){
+  this.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/bfcBKntDckk?autoplay=1&rel=0" title="Trailer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  this.onclick = null;
+};
+
+// Telefon ekranında kendi kendine oynayan mini demo (oyunun klasik teması).
+(function(){
+  const cv = document.getElementById('demo'), g = cv.getContext('2d');
+  const COLORS = ['#FF5CC8','#FFD34E','#00F0FF','#9B8CFF','#39FF88','#FF8A3D'];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, gates = [], d = .45, score = 0, combo = 0, last = 0, run = true, travel = 0, seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function size(){
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawn(y){ gates.push({ y, c: .34 + rnd() * .48, col: COLORS[Math.floor(rnd() * COLORS.length)], passed: false }); }
+  function reset(){ gates = []; for (let i = 0; i < 4; i++) spawn(-i * H * .3 + H * .08); }
+  function seg(x1, x2, y, col){
+    if (x2 - x1 < 2) return;
+    g.strokeStyle = col; g.lineWidth = 9; g.lineCap = 'round'; g.shadowColor = col; g.shadowBlur = 14;
+    g.beginPath(); g.moveTo(x1 + 4, y); g.lineTo(x2 - 4, y); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2.5; g.shadowBlur = 0;
+    g.beginPath(); g.moveTo(x1 + 6, y); g.lineTo(x2 - 6, y); g.stroke();
+  }
+  function ball(x, y, r, col){
+    const halo = g.createRadialGradient(x, y, r * .5, x, y, r * 3.2);
+    halo.addColorStop(0, col + '88'); halo.addColorStop(1, col + '00');
+    g.shadowBlur = 0; g.fillStyle = halo; g.beginPath(); g.arc(x, y, r * 3.2, 0, 7); g.fill();
+    g.shadowColor = col; g.shadowBlur = 26; g.fillStyle = col;
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    g.shadowBlur = 0; g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, r * .42, 0, 7); g.fill();
+  }
+  function frame(t){
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    const cx = W / 2, hw = W / 2, by = H * .8, br = W * .05, gw = W * .1, speed = H * .3;
+    // hareket
+    if (!still) {
+      for (const q of gates) q.y += speed * dt;
+      travel += speed * dt;
+      gates = gates.filter(q => q.y < H + 20);
+      const top = Math.min(...gates.map(q => q.y));
+      if (top > 0) spawn(top - H * .3); // üstte yer açıldıkça yeni kapı
+      const next = gates.filter(q => !q.passed && q.y < by).sort((a, b) => b.y - a.y)[0];
+      if (next) d += (next.c - d) * Math.min(1, dt * 5.5);
+      for (const q of gates) if (!q.passed && q.y >= by) { q.passed = true; combo++; score += 10 * Math.min(5, 1 + Math.floor(combo / 4)); }
+    }
+    // zemin
+    g.shadowBlur = 0; g.fillStyle = '#05060A'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = 'rgba(0,240,255,.07)'; g.lineWidth = 1;
+    for (let i = -6; i <= 6; i++) { g.beginPath(); g.moveTo(cx + i * W * .02, 0); g.lineTo(cx + i * W * .22, H); g.stroke(); }
+    const off = travel % 46;
+    for (let y = off - 46; y < H; y += 46) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+    // orta çizgi
+    g.strokeStyle = '#7FF6FF'; g.lineWidth = 2; g.shadowColor = '#00F0FF'; g.shadowBlur = 12;
+    g.beginPath(); g.moveTo(cx, 0); g.lineTo(cx, H); g.stroke();
+    // kapılar
+    for (const q of gates) {
+      const l = cx - q.c * hw, r = cx + q.c * hw;
+      seg(0, l - gw, q.y, q.col); seg(l + gw, r - gw, q.y, q.col); seg(r + gw, W, q.y, q.col);
+    }
+    // toplar
+    ball(cx - d * hw, by, br, '#E8283F'); ball(cx + d * hw, by, br, '#2F6BFF');
+    // skor
+    g.shadowBlur = 0; g.fillStyle = '#E8F0FF'; g.font = '700 ' + Math.round(W * .085) + 'px ui-monospace,Consolas,monospace';
+    g.fillText(String(score), W * .08, H * .075);
+    if (combo >= 4) { g.fillStyle = '#C6FF3D'; g.font = '700 ' + Math.round(W * .045) + 'px ui-monospace,Consolas,monospace'; g.fillText('COMBO x' + combo, W * .08, H * .115); }
+    if (run && !still) requestAnimationFrame(frame);
+  }
+  size(); reset(); requestAnimationFrame(frame);
+  addEventListener('resize', () => { size(); });
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; last = 0; requestAnimationFrame(frame); } run = v; }).observe(cv);
+})();
+</script>
 </body>
 </html>
