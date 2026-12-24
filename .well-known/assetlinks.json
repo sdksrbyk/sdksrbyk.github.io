@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.neon.simetri",
+      "sha256_cert_fingerprints": [
+        "AF:22:88:D3:F7:AB:47:A4:FE:01:EF:77:1D:06:79:66:A0:68:75:B5:88:BD:39:68:98:4E:7F:B8:50:D4:6F:C9",
+        "A5:83:21:E5:62:96:97:CC:74:9C:DF:58:FB:05:34:AE:B3:01:8C:A3:82:4F:9E:C3:DD:B8:63:7A:5F:90:5A:61",
+        "79:0F:48:38:77:AC:28:2E:36:92:64:D9:07:24:CD:90:61:00:F0:E6:09:32:D0:70:6F:2A:A7:CC:5D:CF:D1:88"
+      ]
+    }
+  }
+]
