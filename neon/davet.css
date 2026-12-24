@@ -1,0 +1,23 @@
+/* Davet linki sayfası (website/neon) — oyun 2.29 ile gelir. */
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#05060A;color:#E8F0FF;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;justify-content:center;background:radial-gradient(70% 34% at 50% 0,rgba(0,240,255,.20),transparent 70%),radial-gradient(70% 30% at 50% 100%,rgba(255,46,196,.22),transparent 70%),#05060A}
+main{width:100%;max-width:430px;min-height:100vh;min-height:100svh;padding:22px 20px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:2px;font-size:14px;color:#C9D6FF;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+h1{margin:26px 0 6px;font-family:'Barlow Semi Condensed','Bahnschrift','Segoe UI',system-ui,sans-serif;font-weight:800;font-size:42px;line-height:1.04;letter-spacing:1px;text-shadow:0 0 6px #FF2EC4,0 0 22px #FF2EC4,0 0 50px #B14EFF}
+.sub{margin:4px 0 0;color:#AEB9DA;font-size:15.5px;line-height:1.45;max-width:330px}
+.card{width:100%;margin-top:22px;border-radius:24px;padding:2px;background:linear-gradient(150deg,#00F0FF,#B14EFF 50%,#FF2EC4);box-shadow:0 0 34px rgba(0,240,255,.20),0 0 60px rgba(255,46,196,.16)}
+.in{border-radius:22px;background:#080B16;overflow:hidden}
+.in canvas{display:block;width:100%;height:auto;aspect-ratio:390/210}
+.t{padding:12px 10px 18px}
+.t small{display:block;color:#98A2C6;font:600 11.5px ui-monospace,Consolas,monospace;letter-spacing:2px}
+.t b{display:block;font:800 56px/1.1 ui-monospace,Consolas,monospace;background:linear-gradient(90deg,#00F0FF,#FF2EC4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t span{display:inline-block;margin-top:4px;padding:4px 12px;border-radius:10px;border:1px solid rgba(0,240,255,.4);color:#8FF6FF;font-size:13px;font-weight:600}
+.go{display:block;width:100%;margin-top:22px;padding:17px;border-radius:17px;background:linear-gradient(135deg,#00F0FF,#B14EFF 60%,#FF2EC4);color:#04101C;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 0 30px rgba(177,78,255,.45)}
+.hint{margin:12px 0 0;color:#98A2C6;font-size:13px;line-height:1.45}
+.play{margin:10px 0 20px;color:#7DEFFF;font-size:13.5px}
+.code{margin-top:auto;padding:11px 16px;border-radius:11px;background:rgba(255,255,255,.04);border:1px dashed rgba(0,240,255,.35);color:#C9D6FF;font:600 13px ui-monospace,Consolas,monospace;letter-spacing:.6px;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #C6FF3D;outline-offset:3px}
+[hidden]{display:none!important}
+@media (max-height:700px){h1{margin-top:16px;font-size:36px}.card{margin-top:14px}.go{margin-top:16px}.t b{font-size:46px}}
